@@ -238,6 +238,8 @@ namespace MediaBrowser.Providers.MediaInfo
                 mediaStreams[i].Index = i;
             }
 
+            chapters = _chapterManager.AddExternalChapters(video, chapters);
+
             var libraryOptions = _libraryManager.GetLibraryOptions(video);
 
             if (mediaInfo is not null)

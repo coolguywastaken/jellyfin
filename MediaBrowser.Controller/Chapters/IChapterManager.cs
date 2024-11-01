@@ -16,6 +16,7 @@ public interface IChapterManager
     /// <summary>
     /// Gets a value indicating whether the specified item type is supported for chapter operations.
     /// </summary>
+<<<<<<< HEAD
     /// <param name="item">The item to check.</param>
     /// <returns><c>true</c> if the item type supports chapters; otherwise, <c>false</c>.</returns>
     bool Supports(BaseItem item);
@@ -61,4 +62,23 @@ public interface IChapterManager
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>Task.</returns>
     Task DeleteChapterDataAsync(Guid itemId, CancellationToken cancellationToken);
+=======
+    public interface IChapterManager
+    {
+        /// <summary>
+        /// Saves the chapters.
+        /// </summary>
+        /// <param name="itemId">The item.</param>
+        /// <param name="chapters">The set of chapters.</param>
+        void SaveChapters(Guid itemId, IReadOnlyList<ChapterInfo> chapters);
+
+        /// <summary>
+        /// Adds external chapters.
+        /// </summary>
+        /// <param name="video">The video item.</param>
+        /// <param name="chapters">The set of chapters.</param>
+        /// <returns>A list of ChapterInfo objects read from the local XML file.</returns>
+        public ChapterInfo[] AddExternalChapters(Video video, IReadOnlyList<ChapterInfo> chapters);
+    }
+>>>>>>> 0053116a5d (Add support for external chapter files)
 }

@@ -254,6 +254,7 @@
  - [p27ZuH6CNAdzr](https://github.com/p27ZuH6CNAdzr)
  - [mysticalsoap](https://github.com/mysticalsoap)
  - [LoicBl0ndeau](https://github.com/LoicBl0ndeau)
+ - [Tharun Prabhu](https://github.com/tharunprabhu)
 
 # Emby Contributors
 
