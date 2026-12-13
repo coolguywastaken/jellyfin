@@ -391,6 +391,28 @@ namespace MediaBrowser.Providers.MediaInfo
             var directory = Path.GetDirectoryName(file) ?? string.Empty;
             var baseName = Path.GetFileNameWithoutExtension(file);
             return Path.Combine(directory, baseName);
+
+	/// </summary>
+        /// Returns the external chapter file infos for the given video.
+        /// </summary>
+        /// <param name="video">The <see cref="Video"/> object to search external files for.</param>
+        /// <returns>The external chapter file path.</returns>
+        public static string? GetExternalChapterFile(
+            Video video)
+        {
+            string? xmlFilePath = null;
+
+            // Look for the XML Chapter file.
+            string[] matchingFiles = Directory.GetFiles(video.ContainingFolderPath, "*.chapters.xml");
+            xmlFilePath = matchingFiles.FirstOrDefault(f =>
+            {
+                ReadOnlySpan<char> fileName = Path.GetFileName(f.AsSpan());
+                ReadOnlySpan<char> expectedFileName = video.FileNameWithoutExtension;
+                return fileName.StartsWith(expectedFileName, StringComparison.Ordinal)
+                    && fileName.Slice(expectedFileName.Length).SequenceEqual(".chapters.xml");
+            });
+
+            return xmlFilePath;
         }
 
         /// <summary>

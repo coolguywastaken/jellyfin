@@ -109,6 +109,12 @@ namespace MediaBrowser.Controller.Entities
         public string[] AudioFiles { get; set; }
 
         /// <summary>
+        /// Gets or sets the chapter paths.
+        /// </summary>
+        /// <value>The chapter paths.</value>
+        public string[] ChapterFiles { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether this instance has subtitles.
         /// </summary>
         /// <value><c>true</c> if this instance has subtitles; otherwise, <c>false</c>.</value>

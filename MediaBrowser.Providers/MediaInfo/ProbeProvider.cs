@@ -46,6 +46,7 @@ namespace MediaBrowser.Providers.MediaInfo
         IPreRefreshProvider,
         IHasItemChangeMonitor
     {
+        private readonly IFileSystem _fileSystem;
         private readonly ILogger<ProbeProvider> _logger;
         private readonly NamingOptions _namingOptions;
         private readonly AudioResolver _audioResolver;
@@ -88,6 +89,7 @@ namespace MediaBrowser.Providers.MediaInfo
             IMediaAttachmentRepository mediaAttachmentRepository,
             IMediaStreamRepository mediaStreamRepository)
         {
+            _fileSystem = fileSystem;
             _logger = loggerFactory.CreateLogger<ProbeProvider>();
             _namingOptions = namingOptions;
             _audioResolver = new AudioResolver(loggerFactory.CreateLogger<AudioResolver>(), localization, mediaEncoder, fileSystem, namingOptions);
@@ -166,6 +168,20 @@ namespace MediaBrowser.Providers.MediaInfo
                 if (!new HashSet<string>(video.AudioFiles, StringComparer.Ordinal).SetEquals(externalFiles))
                 {
                     _logger.LogDebug("Refreshing {ItemPath} due to external audio change.", item.Path);
+                    return true;
+                }
+
+                var xmlFilePath = MediaInfoResolver.GetExternalChapterFile(video);
+                externalFiles = new HashSet<string>([xmlFilePath], StringComparer.OrdinalIgnoreCase);
+                if (!new HashSet<string>(video.ChapterFiles, StringComparer.Ordinal).SetEquals(externalFiles))
+                {
+                    _logger.LogDebug("Refreshing {ItemPath} due to external chapter change.", item.Path);
+                    return true;
+                }
+
+                if (xmlFilePath != null && _fileSystem.GetLastWriteTimeUtc(xmlFilePath) > item.DateLastSaved)
+                {
+                    _logger.LogDebug("Refreshing {ItemPath} due to external chapter change.", item.Path);
                     return true;
                 }
             }
